@@ -1,24 +1,13 @@
 return {
   {
     'lervag/vimtex',
-    lazy = true, 
-    ft = "tex",
+    lazy = false, -- vimtex handles its own lazy-loading by filetype
     init = function()
-      -- Vimtex configuration
-      vim.g.vimtex_view_method = "general"
-      vim.g.vimtex_view_pdf_method = "start"
-      vim.g.vimtex_view_forward_search = 1
-      --vim.g.vimtex_view_general_viewer = "/usr/bin/sioyek"
-      vim.g.vimtex_view_general_viewer = "/usr/bin/zathura"
+      vim.g.vimtex_view_method = "zathura"
     end,
     config = function()
-      -- Key mappings
-      vim.api.nvim_set_keymap('n', '<leader>h', ':VimtexCompile<CR>', { noremap = true, silent = true })
-      -- Refresh LaTeX document
-      vim.api.nvim_set_keymap('n', '<leader>t', ':VimtexView<CR>', { noremap = true, silent = true })
+      vim.keymap.set('n', '<leader>h', ':VimtexCompile<CR>', { silent = true, desc = "VimTeX compile" })
+      vim.keymap.set('n', '<leader>t', ':VimtexView<CR>', { silent = true, desc = "VimTeX view" })
     end,
   },
-
-  -- Other plugins...
 }
-

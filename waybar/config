@@ -13,6 +13,7 @@
         "memory",
         "custom/gpu",
         "custom/temperature",
+        "custom/power",
     ],
 
     "modules-center": [
@@ -49,7 +50,7 @@
     },
     "cpu": {
         "format": "cpu {usage}%",
-        "interval": 2,
+        "interval": 5,
 
         "states": {
             "critical": 90
@@ -57,17 +58,22 @@
     },
     "custom/gpu": {
         "exec": "~/.config/waybar/gpu_usage.sh",
-        "interval": 2,
+        "interval": 5,
         "tooltip": false
     },
     "custom/mode": {
         "exec": "~/.config/waybar/mode.sh",
-        "interval": 2,
+        "interval": 10,
+        "signal": 8,
         "tooltip": false
     },
     "custom/temperature": {
         "exec": "~/.config/waybar/get_temperature.sh",
-        "interval": 2
+        "interval": 5
+    },
+    "custom/power": {
+        "exec": "~/.config/waybar/power_draw.sh",
+        "tooltip": false
     },
     "custom/window": {
         "exec": "~/.config/waybar/window-title.sh",
@@ -76,7 +82,7 @@
     },
     "memory": {
         "format": "mem {percentage}%",
-        "interval": 2,
+        "interval": 5,
 
         "states": {
             "critical": 80

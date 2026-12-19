@@ -204,4 +204,6 @@ bindsym F8 exec brightnessctl set +10%
 # Decrease brightness
 bindsym F7 exec brightnessctl set 10%-
 
-bindsym $mod+Shift+s exec --no-startup-id sh -c 'scrot -s - | xclip -selection clipboard -t image/png'
+#bindsym $mod+Shift+s exec --no-startup-id sh -c 'scrot -s - | xclip -selection clipboard -t image/png'
+
+bindsym Ctrl+Shift+s exec maim --format=png --select | xclip -selection clipboard -t image/png

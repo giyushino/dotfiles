@@ -179,3 +179,5 @@ alias rotate="hyprctl keyword monitor DP-1,preferred,auto,1,transform,1"
 alias below="hyprctl keyword monitor DP-1,preferred,0x1600,1,transform,2"
 alias audio="/home/allan/nvim/bash/audio.sh"
 set -x NGROK_AUTHTOKEN "35SV8xbC43zL162bxGmi9tVNnrZ_8Hr2c6LfV7L5imCQfzpa"
+
+alias i3_rotate="xrandr --output DP-1-1 --mode 1920x1080 --rotate right --right-of DP-2"

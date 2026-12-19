@@ -1,50 +1,51 @@
--- Blue theme colors
+-- Blue theme. Copied to lua/colors/init.lua by ~/nvim/bash/colors.sh.
 return {
-  name = "blue",
-  colorscheme = "nightfox",
-  plugin = "EdenEast/nightfox.nvim",
+  "cocopon/iceberg.vim",
+  priority = 1000, -- load before other UI plugins
+  lazy = false,
+  config = function()
+    vim.cmd("colorscheme iceberg")
 
-  -- Syntax highlights (nightfox groups)
-  highlights = {
-    NonText = "#a8c4ec",
-    Comment = "#a8c4ec",
-    String = "#83a0ce",
-    Number = "#5d8be2",
-    ["@variable"] = "#93b7f2",
-    ["@variable.parameter"] = "#53a1e0",
-    ["@parameter"] = "#3471eb",
-    Parameter = "#3471eb",
-    ["@keyword.function"] = "#5f8dd9",
-    Function = "#6d9cd3",
-    ["@keyword.return"] = "#6287bb",
-    Conditional = "#548ee3",
-    Constant = "#5478f6",
-    ["@constant.builtin"] = "#6276bb",
-    PreProc = "#5a90e8",
-    ["@function.builtin"] = "#5683fb",
-    ["@module"] = "#91c7e4",
-    ["@constructor"] = "#7784d5",
-    ["@variable.builtin"] = "#78aae7",
-    ["@punctuation.special"] = "#0868dc",
-    Type = "#6272ff",
-    ["@type.builtin"] = "#6272ff",
-    Keyword = "#657fda",
-  },
+    -- Make the background transparent
+    local transparent_groups = {
+      "Normal",
+      "NormalNC",
+      "NormalFloat",
+      "SignColumn",
+      "EndOfBuffer",
+      "LineNr",
+      "CursorLineNr",
+      "VertSplit",
+      "WinSeparator",
+      "StatusLine",
+      "StatusLineNC",
+      "FoldColumn",
+      "Folded",
+      "Pmenu",
+    }
+    for _, group in ipairs(transparent_groups) do
+      vim.api.nvim_set_hl(0, group, { bg = "none" })
+    end
 
-  extra_highlights = {
-    LspSignatureActiveParameter = { fg = "#B19CD7", bold = true },
-    Statement = { fg = "#8ecdc8", italic = true },
-    Conceal = { fg = "#a8c4ec" },
-    texNormal = { fg = "#a8c4ec" },
-  },
+    -- Snacks picker highlights
+    vim.api.nvim_set_hl(0, "SnacksPickerDir", { fg = "#8E8E8E", bg = "none" })
+    vim.api.nvim_set_hl(0, "SnacksPickerFile", { fg = "#FFFFFF", bg = "none" })
+    vim.api.nvim_set_hl(0, "SnacksBorder", { fg = "#585858", bg = "none" })
 
-  lualine = {
-    bg_dark = "#3B4252",
-    bg_mid = "#4C566A",
-    fg = "#E5E9F0",
-    fg_bright = "#ECEFF4",
-    accent = "#93b7f2",
-    accent_alt = "#8FBCBB",
-    warning = "#EBCB8B",
-  },
+    vim.api.nvim_set_hl(0, "@lsp.type.parameter.python", { link = "Type" })
+    vim.api.nvim_set_hl(0, "pythonDecorator", { link = "TSFunction" })
+    vim.api.nvim_set_hl(0, "PmenuSbar", { link = "Pmenu" })
+    vim.api.nvim_set_hl(0, "PmenuThumb", { link = "Pmenu" })
+
+    -- Snacks dashboard highlights
+    vim.api.nvim_set_hl(0, "Special", { fg = "#84a0c6" })
+    vim.api.nvim_set_hl(0, "NonText", { fg = "#ffffff" })
+    vim.api.nvim_set_hl(0, "SnacksDashboardDir", { link = "NonText" })
+    vim.api.nvim_set_hl(0, "SnacksDashboardHeader", { fg = "#84a0c6" })
+    vim.api.nvim_set_hl(0, "SnacksDashboardIcon", { fg = "#84a0c6" })
+    vim.api.nvim_set_hl(0, "SnacksDashboardKey", { fg = "#89b8c2" })
+    vim.api.nvim_set_hl(0, "SnacksDashboardDesc", { fg = "#84a0c6" })
+    vim.api.nvim_set_hl(0, "SnacksDashboardFooter", { fg = "#6b7089" })
+    vim.api.nvim_set_hl(0, "SnacksDashboardTitle", { fg = "#84a0c6" })
+  end,
 }
