@@ -6,7 +6,7 @@
 // ==/UserScript==
 
 window.addEventListener('keydown', e => {
-  if (e.altKey && !e.ctrlKey && !e.shiftKey && !e.metaKey && e.code === 'KeyX') {
+  if (e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey && e.code === 'KeyD') {
     e.preventDefault();
     document.documentElement.toggleAttribute('data-opaque');
   }
